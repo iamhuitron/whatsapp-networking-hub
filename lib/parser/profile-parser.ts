@@ -96,7 +96,7 @@ export function extractSelfIntroducedName(text: string): string | null {
   if (!match) return null;
   // Evita capturar "Soy desarrollador..." como si fuera un nombre.
   const PROFESSION_WORDS =
-    /desarrollador|desarrolladora|ingenier|dise[ñn]ador|programador|analista|estudiante/i;
+    /desarrollador|desarrolladora|ingenier|dise[ñn]ador|programador|analista|estudiante|arquitect|contador|abogad|m[eé]dic|consultor|marketer|freelanc/i;
   if (PROFESSION_WORDS.test(match[1])) return null;
   return cleanExtractedValue(match[1]);
 }
