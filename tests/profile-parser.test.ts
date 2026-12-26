@@ -4,6 +4,7 @@ import {
   extractCity,
   extractCompany,
   extractJobTitle,
+  extractSelfIntroducedName,
   extractUniversity,
 } from "@/lib/parser/profile-parser";
 
@@ -70,5 +71,12 @@ describe("extractJobTitle / extractCompany", () => {
     expect(extractJobTitle("Soy ingeniero de software desde 2020")).toBe(
       "ingeniero de software desde 2020"
     );
+  });
+
+  it("evita confundir profesiones capitalizadas con nombres propios", () => {
+    expect(extractSelfIntroducedName("Hola, soy Carlos")).toBe("Carlos");
+    expect(extractSelfIntroducedName("Hola, soy Contador")).toBeNull();
+    expect(extractSelfIntroducedName("Hola, soy Arquitecto")).toBeNull();
+    expect(extractSelfIntroducedName("Hola, soy Abogada")).toBeNull();
   });
 });
